@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="SoundLife Hearing Clinic — Premium audiology care. Book your free hearing assessment today."/>
+<meta name="theme-color" content="#0a1628"/>
+<title>SoundLife Hearing Clinic | Premium Audiology Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   DESIGN TOKENS & CSS VARIABLES — DARK MODE (default)
+   ============================================================ */
+:root {
+  --navy: #0a1628;
+  --navy-mid: #122040;
+  --navy-light: #1b3060;
+  --teal: #00bfa5;
+  --teal-light: #1de9b6;
+  --teal-glow: rgba(0,191,165,0.18);
+  --gold: #d4a847;
+  --gold-light: #f5cc6e;
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --text-primary: #0d1b2e;
+  --text-secondary: #4a5568;
+  --text-muted: #8796aa;
+  --border: rgba(255,255,255,0.08);
+  --card-bg: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.12);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.2);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.3);
+  --shadow-teal: 0 8px 32px rgba(0,191,165,0.2);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  --transition-slow: all 0.6s cubic-bezier(0.4,0,0.2,1);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* Semantic theme tokens — DARK */
+  --bg-primary: #0a1628;
+  --bg-secondary: #07111f;
+  --bg-tertiary: #0d1e38;
+  --bg-card: rgba(255,255,255,0.03);
+  --bg-card-hover: rgba(255,255,255,0.05);
+  --bg-input: rgba(255,255,255,0.05);
+  --bg-input-focus: rgba(0,191,165,0.06);
+  --bg-hero: linear-gradient(155deg,#0a1628 0%,#0f2040 40%,#0d1a30 70%,#061020 100%);
+  --bg-cta: linear-gradient(135deg,#052e20,#0a2a18);
+  --bg-footer: #040d18;
+  --bg-trust: linear-gradient(90deg,rgba(0,191,165,0.06),rgba(212,168,71,0.06));
+  --text-main: #ffffff;
+  --text-sub: rgba(255,255,255,0.65);
+  --text-muted2: rgba(255,255,255,0.4);
+  --text-muted3: rgba(255,255,255,0.3);
+  --text-muted4: rgba(255,255,255,0.55);
+  --text-muted5: rgba(255,255,255,0.5);
+  --text-muted6: rgba(255,255,255,0.6);
+  --text-muted7: rgba(255,255,255,0.7);
+  --text-muted8: rgba(255,255,255,0.8);
+  --text-muted85: rgba(255,255,255,0.85);
+  --border-card: rgba(255,255,255,0.07);
+  --border-card-hover: rgba(0,191,165,0.25);
+  --border-input: rgba(255,255,255,0.12);
+  --border-input-focus: var(--teal);
+  --border-light: rgba(255,255,255,0.06);
+  --border-ultra: rgba(255,255,255,0.05);
+  --border-header: rgba(255,255,255,0.08);
+  --header-scrolled: rgba(10,22,40,0.95);
+  --mobile-menu-bg: rgba(10,22,40,0.98);
+  --float-card-bg: rgba(10,22,40,0.92);
+  --process-line: linear-gradient(90deg,var(--teal),var(--gold),var(--teal));
+  --section-bg-alt: #07111f;
+  --why-bg: #07111f;
+  --testimonial-bg: #070f1a;
+  --faq-bg: var(--navy);
+  --location-bg: #07111f;
+  --contact-bg: linear-gradient(135deg,#07111f,#0a1628);
+  --mobile-bar-bg: rgba(7,17,31,0.97);
+}
+
+/* ============================================================
+   LIGHT MODE OVERRIDES
+   ============================================================ */
+html.day {
+  --bg-primary: #f0f7ff;
+  --bg-secondary: #e8f2fc;
+  --bg-tertiary: #ddeeff;
+  --bg-card: rgba(255,255,255,0.85);
+  --bg-card-hover: rgba(255,255,255,0.98);
+  --bg-input: rgba(255,255,255,0.9);
+  --bg-input-focus: rgba(0,159,137,0.06);
+  --bg-hero: linear-gradient(155deg,#e8f4ff 0%,#cce8ff 40%,#d8eeff 70%,#bfe0ff 100%);
+  --bg-cta: linear-gradient(135deg,#d0f2eb,#bceee4);
+  --bg-footer: #0a1e36;
+  --bg-trust: linear-gradient(90deg,rgba(0,159,137,0.08),rgba(200,148,30,0.06));
+  --text-main: #0a1628;
+  --text-sub: rgba(10,22,40,0.7);
+  --text-muted2: rgba(10,22,40,0.45);
+  --text-muted3: rgba(10,22,40,0.35);
+  --text-muted4: rgba(10,22,40,0.6);
+  --text-muted5: rgba(10,22,40,0.55);
+  --text-muted6: rgba(10,22,40,0.65);
+  --text-muted7: rgba(10,22,40,0.75);
+  --text-muted8: rgba(10,22,40,0.82);
+  --text-muted85: rgba(10,22,40,0.88);
+  --border-card: rgba(0,100,160,0.1);
+  --border-card-hover: rgba(0,159,137,0.4);
+  --border-input: rgba(0,100,160,0.2);
+  --border-input-focus: #009f89;
+  --border-light: rgba(0,100,160,0.08);
+  --border-ultra: rgba(0,100,160,0.07);
+  --border-header: rgba(0,100,160,0.1);
+  --header-scrolled: rgba(240,247,255,0.96);
+  --mobile-menu-bg: rgba(240,247,255,0.99);
+  --float-card-bg: rgba(255,255,255,0.95);
+  --process-line: linear-gradient(90deg,#009f89,#c8941e,#009f89);
+  --section-bg-alt: #e4f0fc;
+  --why-bg: #e4f0fc;
+  --testimonial-bg: #ddeeff;
+  --faq-bg: #f0f7ff;
+  --location-bg: #e4f0fc;
+  --contact-bg: linear-gradient(135deg,#e4f0fc,#f0f7ff);
+  --mobile-bar-bg: rgba(240,247,255,0.98);
+  --navy: #0a1628;
+  --teal: #009f89;
+  --teal-light: #00c9a7;
+  --gold: #b8831a;
+  --gold-light: #d4a030;
+  --shadow-sm: 0 2px 12px rgba(0,80,160,0.08);
+  --shadow-md: 0 8px 32px rgba(0,80,160,0.12);
+  --shadow-lg: 0 20px 60px rgba(0,80,160,0.15);
+}
+
+/* Apply semantic tokens to body */
+body {
+  background: var(--bg-primary);
+  color: var(--text-main);
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Day mode — light surfaces for key sections */
+html.day #services { background: var(--bg-primary); }
+html.day #why-us { background: var(--why-bg); }
+html.day #process { background: linear-gradient(180deg,var(--why-bg),var(--bg-primary)); }
+html.day #testimonials { background: var(--testimonial-bg); }
+html.day #faq { background: var(--faq-bg); }
+html.day #location { background: var(--location-bg); }
+html.day #contact { background: var(--contact-bg); }
+html.day #cta-banner { background: var(--bg-cta); }
+html.day footer { background: var(--bg-footer); }
+html.day #trust-strip { background: var(--bg-trust); border-color: rgba(0,100,160,0.1); }
+html.day .mobile-cta-bar { background: var(--mobile-bar-bg); border-color: rgba(0,100,160,0.1); }
+
+/* Cards / surfaces */
+html.day .service-card,
+html.day .feature-item,
+html.day .why-mini-stat,
+html.day .review-card,
+html.day .faq-item,
+html.day .contact-item,
+html.day .hero-service-item,
+html.day .hero-card-main,
+html.day .float-card {
+  background: var(--bg-card);
+  border-color: var(--border-card);
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+}
+html.day .why-big-stat {
+  background: linear-gradient(135deg,rgba(0,159,137,0.1),rgba(0,159,137,0.04));
+  border-color: rgba(0,159,137,0.2);
+}
+html.day .service-card:hover { background: var(--bg-card-hover); border-color: var(--border-card-hover); }
+html.day .feature-item:hover { background: rgba(0,159,137,0.06); border-color: rgba(0,159,137,0.25); }
+html.day .review-card:hover { border-color: rgba(0,159,137,0.3); }
+html.day .faq-item.open { background: rgba(0,159,137,0.06); border-color: rgba(0,159,137,0.3); }
+
+/* Hero */
+html.day #hero { background: var(--bg-hero); }
+html.day .hero-heading { color: var(--text-main); }
+html.day .hero-sub { color: var(--text-sub); }
+html.day .hero-badge { background: rgba(0,159,137,0.1); border-color: rgba(0,159,137,0.3); }
+html.day .hero-stats { border-color: rgba(0,80,160,0.1); }
+html.day .hero-stat-num { color: var(--text-main); }
+html.day .hero-stat-label { color: var(--text-sub); }
+html.day .hero-trust-text { color: var(--text-sub); }
+html.day .hero-trust-text strong { color: var(--text-main); }
+html.day .hero-availability { background: rgba(0,159,137,0.08); border-color: rgba(0,159,137,0.25); }
+html.day .avail-text { color: var(--text-muted8); }
+html.day .avail-text strong { color: var(--text-main); }
+html.day .hero-doc-name { color: var(--text-main); }
+html.day .hero-doc-title { color: var(--teal); }
+html.day .hero-service-text { color: var(--text-muted85); }
+html.day .float-card { background: var(--float-card-bg); border-color: rgba(0,80,160,0.15); }
+html.day .float-title { color: var(--text-main); }
+html.day .float-sub { color: var(--text-muted4); }
+
+/* Text throughout */
+html.day .section-header p,
+html.day .why-content p,
+html.day .contact-info > p { color: var(--text-muted4); }
+html.day .service-card p { color: var(--text-muted4); }
+html.day .feature-text p { color: var(--text-muted5); }
+html.day .process-step p { color: var(--text-muted5); }
+html.day .why-mini-stat-label { color: var(--text-muted5); }
+html.day .why-big-stat-label { color: var(--text-muted6); }
+html.day .review-text { color: var(--text-muted6); }
+html.day .review-date { color: var(--text-muted3); }
+html.day .review-name { color: var(--text-main); }
+html.day .brands-label { color: var(--text-muted3); }
+html.day .brand-chip { background: rgba(0,80,160,0.06); border-color: rgba(0,80,160,0.15); color: var(--text-muted5); }
+html.day .brand-chip:hover { border-color: rgba(0,159,137,0.4); color: var(--text-main); }
+html.day .contact-item-label { color: var(--text-muted3); }
+html.day .contact-item-value { color: var(--text-main); }
+html.day .hour-day { color: var(--text-muted6); }
+html.day .trust-item span { color: var(--text-muted5); }
+
+/* Nav */
+html.day #header.scrolled { background: var(--header-scrolled); border-color: rgba(0,80,160,0.12); }
+html.day .logo-name { color: var(--text-main); }
+html.day .nav-links a { color: rgba(10,22,40,0.7); }
+html.day .nav-links a:hover { color: var(--text-main); background: rgba(0,80,160,0.06); }
+html.day .hamburger { background: rgba(0,80,160,0.08); border-color: rgba(0,80,160,0.15); }
+html.day .hamburger span { background: var(--text-main); }
+html.day #mobile-menu { background: var(--mobile-menu-bg); }
+html.day #mobile-menu a { color: rgba(10,22,40,0.8); border-color: rgba(0,80,160,0.08); }
+html.day #mobile-menu a:hover { color: var(--text-main); background: rgba(0,80,160,0.06); }
+
+/* Form */
+html.day .form-card { background: rgba(255,255,255,0.9); border-color: rgba(0,80,160,0.12); }
+html.day .form-card h3 { color: var(--text-main); }
+html.day .form-label { color: rgba(10,22,40,0.6); }
+html.day .form-input, html.day .form-select, html.day .form-textarea {
+  background: rgba(255,255,255,0.9); border-color: rgba(0,80,160,0.2);
+  color: var(--text-main);
+}
+html.day .form-input::placeholder, html.day .form-textarea::placeholder { color: rgba(10,22,40,0.3); }
+html.day .form-input:focus, html.day .form-select:focus, html.day .form-textarea:focus {
+  border-color: var(--teal); background: rgba(0,159,137,0.04);
+}
+html.day .form-select option { background: #ffffff; color: #0a1628; }
+
+/* Map */
+html.day .map-placeholder { background: linear-gradient(135deg,rgba(0,159,137,0.06),rgba(224,238,255,0.8)); border-color: rgba(0,80,160,0.12); color: rgba(10,22,40,0.4); }
+
+/* Buttons secondary in day mode */
+html.day .btn-secondary { color: var(--text-main); border-color: rgba(10,22,40,0.25); }
+html.day .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+/* Process number bg */
+html.day .process-num { background-color: var(--bg-primary); }
+
+/* FAQ */
+html.day .faq-q { color: var(--text-main); }
+html.day .faq-a { color: var(--text-muted5); }
+html.day .faq-arrow { background: rgba(0,80,160,0.08); }
+
+/* Google badge */
+html.day .google-badge { background: rgba(255,255,255,0.85); border-color: rgba(0,80,160,0.1); }
+html.day .google-details span { color: rgba(10,22,40,0.45); }
+
+/* Back to top */
+html.day #back-top { background: rgba(0,80,160,0.1); border-color: rgba(0,80,160,0.2); }
+html.day #back-top svg { stroke: var(--text-main); }
+
+/* CTA banner text */
+html.day #cta-banner .display-lg { color: #0a2a1a; }
+html.day #cta-banner > .container > .cta-inner > p { color: rgba(5,46,32,0.7); }
+
+/* Scroll progress */
+html.day #scroll-progress { background: linear-gradient(90deg,var(--teal),var(--gold)); }
+
+/* ============================================================
+   THEME TOGGLE BUTTON
+   ============================================================ */
+#theme-toggle {
+  position: relative;
+  width: 64px; height: 34px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 2px solid rgba(255,255,255,0.15);
+  cursor: pointer; overflow: visible;
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+  box-shadow: 0 0 0 0 transparent;
+  flex-shrink: 0;
+  display: flex; align-items: center; padding: 0 4px;
+}
+html.day #theme-toggle {
+  background: linear-gradient(135deg, #87ceeb, #fde68a);
+  border-color: rgba(255,180,0,0.4);
+  box-shadow: 0 0 20px rgba(255,200,0,0.25);
+}
+
+/* Track stars (night) */
+#theme-toggle .track-stars {
+  position: absolute; inset: 0; border-radius: 50px; overflow: hidden; pointer-events: none;
+}
+#theme-toggle .star {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%; background: white;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+html:not(.day) #theme-toggle .star { opacity: 1; }
+#theme-toggle .star:nth-child(1) { top: 6px; left: 10px; }
+#theme-toggle .star:nth-child(2) { top: 14px; left: 16px; width: 2px; height: 2px; }
+#theme-toggle .star:nth-child(3) { top: 8px; left: 22px; width: 2px; height: 2px; }
+
+/* Track clouds (day) */
+#theme-toggle .track-clouds {
+  position: absolute; inset: 0; border-radius: 50px; overflow: hidden; pointer-events: none;
+}
+#theme-toggle .cloud-dot {
+  position: absolute; border-radius: 50%; background: rgba(255,255,255,0.7);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+html.day #theme-toggle .cloud-dot { opacity: 1; }
+#theme-toggle .cloud-dot:nth-child(1) { width: 10px; height: 7px; border-radius: 10px; top: 8px; right: 10px; }
+#theme-toggle .cloud-dot:nth-child(2) { width: 7px; height: 5px; border-radius: 10px; top: 12px; right: 16px; }
+
+/* Thumb */
+#theme-toggle .thumb {
+  position: relative; z-index: 2;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: linear-gradient(135deg, #f5f0d0, #ffe066);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.6);
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), background 0.5s ease, box-shadow 0.5s ease;
+  transform: translateX(0px);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+html.day #theme-toggle .thumb {
+  transform: translateX(30px);
+  background: linear-gradient(135deg, #ffe566, #ffb300);
+  box-shadow: 0 2px 12px rgba(255,160,0,0.5), inset 0 1px 2px rgba(255,255,255,0.6);
+}
+
+/* Sun rays */
+#theme-toggle .sun-rays {
+  position: absolute; width: 44px; height: 44px; border-radius: 50%;
+  border: 2px dashed rgba(255,185,0,0.0);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  transition: border-color 0.4s ease;
+  animation: none;
+}
+html.day #theme-toggle .sun-rays {
+  border-color: rgba(255,185,0,0.45);
+  animation: rotateSun 8s linear infinite;
+}
+@keyframes rotateSun { from{transform:translate(-50%,-50%) rotate(0deg);} to{transform:translate(-50%,-50%) rotate(360deg);} }
+
+/* Moon craters */
+#theme-toggle .moon-face {
+  position: absolute; width: 100%; height: 100%;
+  border-radius: 50%; overflow: hidden;
+}
+.crater {
+  position: absolute; border-radius: 50%;
+  background: rgba(200,180,100,0.35);
+  transition: opacity 0.4s ease;
+}
+.crater-1 { width: 6px; height: 6px; top: 4px; left: 6px; }
+.crater-2 { width: 4px; height: 4px; top: 12px; left: 4px; }
+.crater-3 { width: 5px; height: 5px; top: 6px; left: 14px; }
+html.day .crater { opacity: 0; }
+
+/* Sun face icon inside thumb */
+#theme-toggle .thumb-icon {
+  font-size: 14px; line-height: 1;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+  position: relative; z-index: 1;
+}
+#theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg); }
+#theme-toggle .icon-sun  { opacity: 0; transform: rotate(-90deg); position: absolute; }
+html.day #theme-toggle .icon-moon { opacity: 0; transform: rotate(90deg); }
+html.day #theme-toggle .icon-sun  { opacity: 1; transform: rotate(0deg); }
+
+/* Glow ring on hover */
+#theme-toggle:hover {
+  box-shadow: 0 0 0 4px rgba(0,191,165,0.2);
+}
+html.day #theme-toggle:hover {
+  box-shadow: 0 0 0 4px rgba(255,180,0,0.25);
+}
+
+/* Ripple burst on click */
+#theme-toggle .burst {
+  position: absolute; border-radius: 50%;
+  width: 0; height: 0; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none; z-index: 10;
+}
+#theme-toggle .burst.animate {
+  animation: burst 0.5s ease-out forwards;
+}
+@keyframes burst {
+  0%  { width:0;height:0;opacity:0.7;background:rgba(255,200,50,0.4); }
+  100%{ width:80px;height:80px;opacity:0; }
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body.menu-open { overflow: hidden; }
+
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  z-index: 9999; width: 0%; transition: width 0.1s linear;
+}
+
+/* ============================================================
+   CONTAINER SYSTEM
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+@media(min-width:768px){ .container { padding: 0 40px; } }
+@media(min-width:1024px){ .container { padding: 0 60px; } }
+@media(min-width:1440px){ .container { padding: 0 80px; } }
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.display-xl { font-family: var(--font-display); font-size: clamp(2.4rem,5.5vw,5rem); font-weight: 600; line-height: 1.1; }
+.display-lg { font-family: var(--font-display); font-size: clamp(2rem,4vw,3.8rem); font-weight: 600; line-height: 1.15; }
+.display-md { font-family: var(--font-display); font-size: clamp(1.6rem,3vw,2.8rem); font-weight: 500; line-height: 1.2; }
+.section-label { font-size: clamp(0.7rem,1vw,0.8rem); font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); }
+.body-lg { font-size: clamp(1rem,1.3vw,1.2rem); line-height: 1.7; }
+.body-md { font-size: clamp(0.9rem,1.1vw,1rem); line-height: 1.65; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; border-radius: 50px;
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+  transition: var(--transition); cursor: pointer; border: 2px solid transparent;
+  min-height: 52px; white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal), #00968a);
+  color: var(--white); border-color: var(--teal);
+  box-shadow: 0 4px 24px rgba(0,191,165,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(0,191,165,0.5); }
+.btn-secondary {
+  background: transparent; color: var(--white);
+  border-color: rgba(255,255,255,0.3);
+}
+.btn-secondary:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #b8892e);
+  color: var(--navy); border-color: var(--gold);
+  box-shadow: 0 4px 24px rgba(212,168,71,0.35);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(212,168,71,0.5); }
+.btn-lg { padding: 18px 36px; font-size: 1.05rem; min-height: 60px; }
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* ============================================================
+   HEADER / NAVIGATION
+   ============================================================ */
+#header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 0; transition: var(--transition);
+}
+#header.scrolled {
+  background: rgba(10,22,40,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-mark {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal), #007a6e);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 24px; height: 24px; fill: white; }
+.logo-text { line-height: 1.2; }
+.logo-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--white); }
+.logo-tagline { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+
+.nav-links { display: none; align-items: center; gap: 6px; }
+@media(min-width:1024px){ .nav-links { display: flex; } }
+.nav-links a {
+  padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+  color: rgba(255,255,255,0.75); transition: var(--transition);
+}
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-call {
+  display: none; align-items: center; gap: 8px;
+  color: var(--teal); font-weight: 600; font-size: 0.9rem; transition: var(--transition);
+}
+.nav-call:hover { color: var(--teal-light); }
+.nav-call svg { width: 16px; height: 16px; }
+@media(min-width:768px){ .nav-call { display: flex; } }
+
+.nav-cta { display: none; }
+@media(min-width:1024px){ .nav-cta { display: inline-flex; } }
+
+.hamburger {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 10px; border-radius: 10px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  transition: var(--transition); min-width: 48px; min-height: 48px;
+  align-items: center; justify-content: center;
+}
+.hamburger:hover { background: rgba(255,255,255,0.1); }
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--white); border-radius: 2px;
+  transition: var(--transition); transform-origin: center;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media(min-width:1024px){ .hamburger { display: none; } }
+
+/* Mobile Menu */
+#mobile-menu {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(10,22,40,0.98); backdrop-filter: blur(30px);
+  padding: 100px 24px 40px; flex-direction: column; gap: 8px;
+  overflow-y: auto;
+}
+#mobile-menu.open { display: flex; }
+#mobile-menu a {
+  padding: 16px 20px; font-size: 1.2rem; font-weight: 500;
+  color: rgba(255,255,255,0.8); border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06); transition: var(--transition);
+}
+#mobile-menu a:hover { color: var(--white); background: rgba(255,255,255,0.06); border-color: var(--teal); }
+.mobile-menu-footer { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  min-height: 100vh; padding-top: 80px;
+  background: linear-gradient(155deg, #0a1628 0%, #0f2040 40%, #0d1a30 70%, #061020 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+}
+
+/* Background pattern */
+#hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0,191,165,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(212,168,71,0.06) 0%, transparent 45%),
+    radial-gradient(circle at 60% 10%, rgba(0,191,165,0.05) 0%, transparent 40%);
+}
+.hero-grid-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+.hero-inner {
+  position: relative; z-index: 2; width: 100%;
+  display: grid; grid-template-columns: 1fr;
+  gap: 48px; padding: 64px 0;
+}
+@media(min-width:1024px){
+  .hero-inner { grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; padding: 80px 0; }
+}
+
+.hero-content { display: flex; flex-direction: column; gap: 24px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(0,191,165,0.1); border: 1px solid rgba(0,191,165,0.25);
+  padding: 8px 16px; border-radius: 50px; width: fit-content;
+}
+.hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{ box-shadow: 0 0 0 0 rgba(0,191,165,0.5); } 50%{ box-shadow: 0 0 0 6px transparent; } }
+.hero-badge span { font-size: 0.8rem; font-weight: 600; color: var(--teal); letter-spacing: 0.05em; }
+
+.hero-heading { color: var(--white); }
+.hero-heading em { font-style: italic; color: var(--teal-light); }
+.hero-sub { color: rgba(255,255,255,0.65); max-width: 520px; }
+
+.hero-stats {
+  display: flex; gap: 24px; flex-wrap: wrap; padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.hero-stat { display: flex; flex-direction: column; gap: 2px; }
+.hero-stat-num { font-family: var(--font-display); font-size: clamp(1.5rem,3vw,2.2rem); font-weight: 700; color: var(--white); }
+.hero-stat-num span { color: var(--teal); }
+.hero-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; }
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.hero-trust {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding-top: 8px;
+}
+.hero-trust-stars { display: flex; gap: 2px; }
+.hero-trust-stars svg { width: 16px; height: 16px; fill: var(--gold); }
+.hero-trust-text { font-size: 0.82rem; color: rgba(255,255,255,0.55); }
+.hero-trust-text strong { color: var(--white); }
+
+/* Hero visual */
+.hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+
+.hero-card-main {
+  width: 100%; max-width: 420px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-xl);
+  padding: 40px 32px; position: relative; overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+.hero-card-main::before {
+  content: ''; position: absolute; top: -80px; right: -80px;
+  width: 250px; height: 250px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,191,165,0.12), transparent 70%);
+}
+
+.hero-doc-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), #007a6e);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px; border: 3px solid rgba(0,191,165,0.3);
+  font-family: var(--font-display); font-size: 2rem; color: white; font-weight: 600;
+}
+.hero-doc-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; margin-bottom: 4px; }
+.hero-doc-title { font-size: 0.82rem; color: var(--teal); font-weight: 500; letter-spacing: 0.04em; margin-bottom: 20px; }
+
+.hero-services { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.hero-service-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+}
+.hero-service-icon {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  background: rgba(0,191,165,0.12); display: flex; align-items: center; justify-content: center;
+}
+.hero-service-icon svg { width: 18px; height: 18px; stroke: var(--teal); fill: none; stroke-width: 2; }
+.hero-service-text { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.85); }
+
+.hero-availability {
+  display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+  background: rgba(0,191,165,0.08); border: 1px solid rgba(0,191,165,0.2);
+  border-radius: 12px;
+}
+.avail-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; animation: pulse 2s infinite; flex-shrink: 0; }
+.avail-text { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+.avail-text strong { color: var(--white); }
+
+/* Floating cards */
+.float-card {
+  position: absolute; background: rgba(10,22,40,0.92);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-sm);
+  padding: 12px 16px; backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-md); z-index: 3;
+}
+.float-card-1 { top: -20px; right: -10px; animation: float1 4s ease-in-out infinite; }
+.float-card-2 { bottom: 40px; left: -20px; animation: float2 5s ease-in-out infinite; }
+@keyframes float1 { 0%,100%{ transform: translateY(0px); } 50%{ transform: translateY(-10px); } }
+@keyframes float2 { 0%,100%{ transform: translateY(0px); } 50%{ transform: translateY(8px); } }
+@media(max-width:767px){ .float-card { display: none; } }
+
+.float-card-inner { display: flex; align-items: center; gap: 10px; }
+.float-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.float-icon.gold { background: rgba(212,168,71,0.15); }
+.float-icon.teal { background: rgba(0,191,165,0.15); }
+.float-icon svg { width: 18px; height: 18px; }
+.float-title { font-size: 0.78rem; font-weight: 700; color: var(--white); }
+.float-sub { font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+
+/* ============================================================
+   TRUST STRIP
+   ============================================================ */
+#trust-strip {
+  background: linear-gradient(90deg, rgba(0,191,165,0.06), rgba(212,168,71,0.06));
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 20px 0; overflow: hidden;
+}
+.trust-scroll { display: flex; gap: 48px; align-items: center; animation: scrollLeft 30s linear infinite; width: max-content; }
+.trust-scroll:hover { animation-play-state: paused; }
+.trust-item { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.trust-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+.trust-item span { font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.6); }
+@keyframes scrollLeft { from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+
+/* ============================================================
+   SECTION STYLES (shared)
+   ============================================================ */
+.section { padding: clamp(64px,8vw,120px) 0; }
+.section-header { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+.section-header .section-label { display: block; margin-bottom: 12px; }
+.section-header .display-md { margin-bottom: 16px; }
+.section-header p { color: rgba(255,255,255,0.55); }
+
+/* ============================================================
+   SERVICES SECTION
+   ============================================================ */
+#services { background: linear-gradient(180deg, var(--navy) 0%, #0d1e38 100%); }
+
+.services-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media(min-width:640px){ .services-grid { grid-template-columns: 1fr 1fr; } }
+@media(min-width:1024px){ .services-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.service-card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-lg); padding: 32px 28px;
+  transition: var(--transition); cursor: default; position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transform: scaleX(0); transition: var(--transition); transform-origin: left;
+}
+.service-card:hover { border-color: rgba(0,191,165,0.25); transform: translateY(-4px); background: rgba(255,255,255,0.05); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  width: 56px; height: 56px; border-radius: 16px; margin-bottom: 20px;
+  background: rgba(0,191,165,0.1); border: 1px solid rgba(0,191,165,0.2);
+  display: flex; align-items: center; justify-content: center;
+}
+.service-icon svg { width: 28px; height: 28px; stroke: var(--teal); fill: none; stroke-width: 1.5; }
+.service-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
+.service-card p { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 20px; }
+.service-link { font-size: 0.85rem; color: var(--teal); font-weight: 600; display: flex; align-items: center; gap: 6px; transition: var(--transition); }
+.service-link:hover { gap: 10px; }
+.service-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+
+/* ============================================================
+   WHY US / FEATURES SECTION
+   ============================================================ */
+#why-us {
+  background: #07111f;
+  position: relative; overflow: hidden;
+}
+#why-us::before {
+  content: ''; position: absolute;
+  width: 600px; height: 600px; border-radius: 50%;
+  top: -200px; right: -200px;
+  background: radial-gradient(circle, rgba(0,191,165,0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.why-inner {
+  display: grid; grid-template-columns: 1fr; gap: 64px;
+}
+@media(min-width:1024px){ .why-inner { grid-template-columns: 1fr 1fr; align-items: center; gap: 96px; } }
+
+.why-content { display: flex; flex-direction: column; gap: 20px; }
+.why-content .section-label { text-align: left; }
+.why-content .display-md { text-align: left; }
+.why-content p { color: rgba(255,255,255,0.55); max-width: 480px; }
+
+.features-list { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+.feature-item {
+  display: flex; gap: 16px; padding: 20px;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-md); transition: var(--transition);
+}
+.feature-item:hover { border-color: rgba(0,191,165,0.2); background: rgba(0,191,165,0.04); }
+.feature-num {
+  width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+  background: rgba(0,191,165,0.12); border: 1px solid rgba(0,191,165,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--teal);
+}
+.feature-text h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+.feature-text p { font-size: 0.83rem; color: rgba(255,255,255,0.5); }
+
+/* Why-us right: stats cards */
+.why-visual { display: flex; flex-direction: column; gap: 16px; }
+.why-big-stat {
+  padding: 32px; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(0,191,165,0.08), rgba(0,191,165,0.03));
+  border: 1px solid rgba(0,191,165,0.15);
+  position: relative; overflow: hidden;
+}
+.why-big-stat::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,191,165,0.15), transparent 70%);
+}
+.why-big-stat-num { font-family: var(--font-display); font-size: clamp(3rem,6vw,5rem); font-weight: 700; color: var(--teal); line-height: 1; }
+.why-big-stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 8px; }
+
+.why-mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.why-mini-stat {
+  padding: 24px; border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  text-align: center;
+}
+.why-mini-stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--gold); }
+.why-mini-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+/* Brand logos */
+.brands-section { margin-top: 32px; }
+.brands-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+.brands-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.brand-chip {
+  padding: 8px 16px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5); transition: var(--transition);
+}
+.brand-chip:hover { border-color: rgba(0,191,165,0.3); color: rgba(255,255,255,0.8); }
+
+/* ============================================================
+   PROCESS SECTION
+   ============================================================ */
+#process { background: linear-gradient(180deg, #07111f, var(--navy)); }
+
+.process-steps {
+  display: grid; grid-template-columns: 1fr; gap: 24px; position: relative;
+}
+@media(min-width:768px){ .process-steps { grid-template-columns: 1fr 1fr; } }
+@media(min-width:1024px){
+  .process-steps { grid-template-columns: repeat(4,1fr); gap: 0; }
+  .process-steps::before {
+    content: ''; position: absolute; top: 48px; left: calc(12.5%); right: calc(12.5%); height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--gold), var(--teal));
+    z-index: 0;
+  }
+}
+
+.process-step {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 16px; padding: 32px 16px; position: relative; z-index: 1;
+}
+.process-num {
+  width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(0,191,165,0.15), rgba(0,191,165,0.05));
+  border: 2px solid rgba(0,191,165,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--teal);
+  position: relative; background-color: var(--navy);
+}
+.process-num::before {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 1px dashed rgba(0,191,165,0.2);
+}
+.process-step h3 { font-size: 1rem; font-weight: 600; }
+.process-step p { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+#testimonials { background: #070f1a; }
+
+.reviews-grid {
+  display: grid; grid-template-columns: 1fr; gap: 20px;
+}
+@media(min-width:640px){ .reviews-grid { grid-template-columns: 1fr 1fr; } }
+@media(min-width:1024px){ .reviews-grid { grid-template-columns: repeat(3,1fr); } }
+
+.review-card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-lg); padding: 28px; transition: var(--transition);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.review-card:hover { border-color: rgba(0,191,165,0.2); transform: translateY(-4px); }
+
+.review-stars { display: flex; gap: 3px; }
+.review-stars svg { width: 16px; height: 16px; fill: var(--gold); }
+.review-text { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.65; font-style: italic; flex: 1; }
+.review-author { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); }
+.review-avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--white);
+}
+.review-name { font-size: 0.9rem; font-weight: 600; }
+.review-date { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+.google-badge {
+  display: flex; align-items: center; gap: 16px; justify-content: center;
+  margin-top: 48px; padding: 20px 32px;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-md); width: fit-content; margin-left: auto; margin-right: auto;
+}
+.google-g { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg,#4285f4,#ea4335,#fbbc04,#34a853); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.google-rating-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; }
+.google-details span { font-size: 0.78rem; color: rgba(255,255,255,0.4); display: block; }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+#faq { background: var(--navy); }
+
+.faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-md); overflow: hidden; transition: var(--transition);
+}
+.faq-item.open { border-color: rgba(0,191,165,0.25); background: rgba(0,191,165,0.04); }
+.faq-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 24px; text-align: left; font-size: 0.95rem; font-weight: 600; color: var(--white);
+  gap: 16px; min-height: 64px; transition: var(--transition);
+}
+.faq-q:hover { color: var(--teal); }
+.faq-arrow {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.faq-arrow svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; transition: var(--transition); }
+.faq-item.open .faq-arrow { background: rgba(0,191,165,0.15); }
+.faq-item.open .faq-arrow svg { transform: rotate(180deg); stroke: var(--teal); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+  padding: 0 24px; font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.7;
+}
+.faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+/* ============================================================
+   CONTACT / BOOKING SECTION
+   ============================================================ */
+#contact {
+  background: linear-gradient(135deg, #07111f, #0a1628);
+  position: relative; overflow: hidden;
+}
+#contact::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,191,165,0.07), transparent 70%);
+}
+
+.contact-inner {
+  position: relative; display: grid; grid-template-columns: 1fr; gap: 64px;
+}
+@media(min-width:1024px){ .contact-inner { grid-template-columns: 1fr 1.2fr; align-items: start; gap: 80px; } }
+
+.contact-info { display: flex; flex-direction: column; gap: 24px; }
+.contact-info .section-label { text-align: left; }
+.contact-info .display-md { text-align: left; }
+.contact-info > p { color: rgba(255,255,255,0.55); }
+
+.contact-items { display: flex; flex-direction: column; gap: 16px; }
+.contact-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 16px; border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  transition: var(--transition);
+}
+.contact-item:hover { border-color: rgba(0,191,165,0.2); }
+.contact-item-icon {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  background: rgba(0,191,165,0.12); display: flex; align-items: center; justify-content: center;
+}
+.contact-item-icon svg { width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 2; }
+.contact-item-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 4px; }
+.contact-item-value { font-size: 0.95rem; font-weight: 500; }
+
+/* Form */
+.form-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-xl); padding: 40px 32px;
+  backdrop-filter: blur(10px);
+}
+.form-card h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media(min-width:480px){ .form-row { grid-template-columns: 1fr 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: 1/-1; }
+.form-label { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 0.04em; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 14px 16px; border-radius: 12px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+  color: var(--white); font-family: var(--font-body); font-size: 0.95rem;
+  transition: var(--transition); outline: none; min-height: 52px;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--teal); background: rgba(0,191,165,0.06);
+  box-shadow: 0 0 0 3px rgba(0,191,165,0.12);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.3); }
+.form-select { appearance: none; cursor: pointer; }
+.form-select option { background: #0a1628; color: var(--white); }
+.form-textarea { min-height: 100px; resize: vertical; }
+.form-submit { width: 100%; margin-top: 8px; justify-content: center; font-size: 1rem; }
+
+/* ============================================================
+   MAP / LOCATION
+   ============================================================ */
+#location { background: #07111f; }
+.location-inner {
+  display: grid; grid-template-columns: 1fr; gap: 48px;
+}
+@media(min-width:1024px){ .location-inner { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+.map-placeholder {
+  height: 360px; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(0,191,165,0.05), rgba(10,22,40,0.8));
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; color: rgba(255,255,255,0.4); position: relative; overflow: hidden;
+}
+.map-placeholder::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0,191,165,0.04) 40px, rgba(0,191,165,0.04) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,191,165,0.04) 40px, rgba(0,191,165,0.04) 41px);
+}
+.map-placeholder svg { width: 48px; height: 48px; stroke: var(--teal); fill: none; stroke-width: 1; position: relative; }
+.map-placeholder span { font-size: 0.9rem; position: relative; }
+.map-placeholder a { color: var(--teal); font-weight: 600; font-size: 0.85rem; position: relative; border-bottom: 1px solid rgba(0,191,165,0.3); }
+
+.location-info { display: flex; flex-direction: column; gap: 20px; }
+.location-hours { display: flex; flex-direction: column; gap: 10px; }
+.hour-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.88rem; }
+.hour-row:last-child { border-bottom: none; }
+.hour-day { color: rgba(255,255,255,0.6); }
+.hour-time { font-weight: 600; }
+.hour-time.closed { color: rgba(255,255,255,0.3); }
+.hour-time.open { color: var(--teal); }
+
+/* ============================================================
+   CTA BANNER
+   ============================================================ */
+#cta-banner {
+  background: linear-gradient(135deg, #052e20, #0a2a18);
+  padding: 80px 0; position: relative; overflow: hidden; text-align: center;
+}
+#cta-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0,191,165,0.15), transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(212,168,71,0.08), transparent 50%);
+}
+.cta-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.cta-inner .display-lg { max-width: 700px; }
+.cta-inner > p { color: rgba(255,255,255,0.6); max-width: 500px; }
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #040d18; padding: 64px 0 24px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 48px;
+}
+@media(min-width:640px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media(min-width:1024px){ .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+
+.footer-brand { display: flex; flex-direction: column; gap: 16px; }
+.footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.4); max-width: 280px; line-height: 1.65; }
+.footer-socials { display: flex; gap: 8px; }
+.social-btn {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center; transition: var(--transition);
+}
+.social-btn:hover { border-color: rgba(0,191,165,0.3); background: rgba(0,191,165,0.1); }
+.social-btn svg { width: 18px; height: 18px; stroke: rgba(255,255,255,0.6); fill: none; stroke-width: 2; }
+
+.footer-col h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+.footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 0.88rem; color: rgba(255,255,255,0.55); transition: var(--transition); }
+.footer-col ul li a:hover { color: var(--teal); }
+
+.footer-bottom {
+  padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links { display: flex; gap: 16px; }
+.footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.3); transition: var(--transition); }
+.footer-bottom-links a:hover { color: var(--teal); }
+
+/* ============================================================
+   FLOATING WIDGETS
+   ============================================================ */
+/* Sticky call button */
+.sticky-call {
+  position: fixed; bottom: 80px; right: 20px; z-index: 500;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), #00968a);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,191,165,0.4);
+  transition: var(--transition); border: 2px solid rgba(255,255,255,0.2);
+}
+.sticky-call:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(0,191,165,0.6); }
+.sticky-call svg { width: 24px; height: 24px; stroke: white; fill: none; stroke-width: 2; }
+@media(min-width:1024px){ .sticky-call { display: none; } }
+
+/* WhatsApp button */
+.sticky-wa {
+  position: fixed; bottom: 20px; right: 20px; z-index: 500;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25d366; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: var(--transition);
+}
+.sticky-wa:hover { transform: scale(1.08); }
+.sticky-wa svg { width: 28px; height: 28px; fill: white; }
+
+/* Back to top */
+#back-top {
+  position: fixed; bottom: 20px; left: 20px; z-index: 500;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: var(--transition);
+  backdrop-filter: blur(10px);
+}
+#back-top.visible { opacity: 1; pointer-events: all; }
+#back-top:hover { background: rgba(0,191,165,0.2); border-color: rgba(0,191,165,0.4); }
+#back-top svg { width: 18px; height: 18px; stroke: var(--white); fill: none; stroke-width: 2.5; }
+
+/* Mobile bottom bar */
+.mobile-cta-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 400;
+  background: rgba(7,17,31,0.97); backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 12px 16px; display: flex; gap: 10px;
+}
+.mobile-cta-bar .btn { flex: 1; justify-content: center; font-size: 0.88rem; padding: 14px 16px; }
+@media(min-width:1024px){ .mobile-cta-bar { display: none; } }
+
+/* Appointment widget */
+.appt-widget {
+  position: fixed; right: -320px; top: 50%; transform: translateY(-50%);
+  z-index: 600; width: 300px; transition: var(--transition-slow);
+}
+.appt-widget.open { right: 0; }
+.appt-tab {
+  position: absolute; left: -44px; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 100px;
+  background: linear-gradient(180deg, var(--teal), #007a6e);
+  border-radius: 12px 0 0 12px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; writing-mode: vertical-rl; text-orientation: mixed;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; color: white;
+  transform: translateY(-50%) rotate(180deg); padding: 12px 0;
+  box-shadow: -4px 0 20px rgba(0,191,165,0.3);
+}
+.appt-panel {
+  background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px 0 0 16px; padding: 24px 20px;
+}
+.appt-panel h4 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 16px; }
+@media(max-width:767px){ .appt-widget { display: none; } }
+
+/* Animate on scroll */
+.aos { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.aos.visible { opacity: 1; transform: translateY(0); }
+.aos-delay-1 { transition-delay: 0.1s; }
+.aos-delay-2 { transition-delay: 0.2s; }
+.aos-delay-3 { transition-delay: 0.3s; }
+.aos-delay-4 { transition-delay: 0.4s; }
+
+/* reduced motion */
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+
+/* Focus styles */
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress" role="progressbar" aria-hidden="true"></div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header id="header" role="banner">
+  <div class="container">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="SoundLife Hearing Clinic - Home">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 3C7.03 3 3 7.03 3 12s4.03 9 9 9a2 2 0 0 0 2-2v-1.5c0-.83-.5-1.57-1.24-1.9C10.63 14.71 9.5 13.45 9.5 12c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v2.5a2 2 0 0 0 2 2c1.1 0 2-.9 2-2V12c0-4.97-4.03-9-9-9z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">SoundLife</div>
+          <div class="logo-tagline">Hearing Clinic</div>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why-us">About Us</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <a href="tel:+18005551234" class="nav-call" aria-label="Call us at 1-800-555-1234">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          1-800-555-1234
+        </a>
+        <a href="#contact" class="btn btn-primary nav-cta" aria-label="Book a free hearing assessment">
+          Book Free Assessment
+        </a>
+        <!-- Day / Night Toggle -->
+        <button id="theme-toggle" aria-label="Toggle day/night mode" title="Toggle day/night mode">
+          <!-- Stars for night -->
+          <div class="track-stars" aria-hidden="true">
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+          </div>
+          <!-- Clouds for day -->
+          <div class="track-clouds" aria-hidden="true">
+            <div class="cloud-dot"></div>
+            <div class="cloud-dot"></div>
+          </div>
+          <!-- Sun glow ring -->
+          <div class="sun-rays" aria-hidden="true"></div>
+          <!-- Thumb (moon/sun) -->
+          <div class="thumb" aria-hidden="true">
+            <div class="moon-face">
+              <div class="crater crater-1"></div>
+              <div class="crater crater-2"></div>
+              <div class="crater crater-3"></div>
+            </div>
+            <span class="thumb-icon icon-moon">🌙</span>
+            <span class="thumb-icon icon-sun">☀️</span>
+          </div>
+          <!-- Click burst -->
+          <div class="burst" id="toggle-burst"></div>
+        </button>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<nav id="mobile-menu" role="navigation" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#why-us" class="mobile-link">About Us</a>
+  <a href="#process" class="mobile-link">How It Works</a>
+  <a href="#testimonials" class="mobile-link">Patient Reviews</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <div class="mobile-menu-footer">
+    <a href="tel:+18005551234" class="btn btn-secondary" style="justify-content:center">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call Now
+    </a>
+    <a href="#contact" class="btn btn-primary" style="justify-content:center">Book Free Assessment</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<main>
+<section id="hero" aria-label="Hero — SoundLife Hearing Clinic">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Content -->
+      <div class="hero-content">
+        <div class="hero-badge" role="status" aria-live="polite">
+          <div class="hero-badge-dot" aria-hidden="true"></div>
+          <span>Accepting New Patients — Same-Week Appointments</span>
+        </div>
+
+        <h1 class="display-xl hero-heading">
+          Rediscover the <em>Joy of</em><br>Clear Hearing
+        </h1>
+
+        <p class="body-lg hero-sub">
+          Advanced audiology care from certified specialists. Expert hearing assessments, custom hearing aids, and personalised treatment — all under one roof.
+        </p>
+
+        <div class="hero-stats" role="list" aria-label="Clinic statistics">
+          <div class="hero-stat" role="listitem">
+            <div class="hero-stat-num" data-count="8500">0<span>+</span></div>
+            <div class="hero-stat-label">Patients Helped</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <div class="hero-stat-num" data-count="18">0<span>+</span></div>
+            <div class="hero-stat-label">Years of Experience</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <div class="hero-stat-num" data-count="97">0<span>%</span></div>
+            <div class="hero-stat-label">Patient Satisfaction</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book Free Assessment
+          </a>
+          <a href="tel:+18005551234" class="btn btn-secondary btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Us
+          </a>
+        </div>
+
+        <div class="hero-trust" aria-label="Patient ratings">
+          <div class="hero-trust-stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="hero-trust-text"><strong>4.9/5</strong> from 340+ Google reviews</span>
+        </div>
+      </div>
+
+      <!-- Visual card -->
+      <div class="hero-visual" aria-hidden="true">
+        <!-- Floating badges -->
+        <div class="float-card float-card-1">
+          <div class="float-card-inner">
+            <div class="float-icon gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <div class="float-title">Award Winning</div>
+              <div class="float-sub">Best Clinic 2025</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-card-2">
+          <div class="float-card-inner">
+            <div class="float-icon teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00bfa5" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="float-title">FDA Registered</div>
+              <div class="float-sub">All devices certified</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card-main">
+          <div class="hero-doc-avatar" aria-label="Dr. Sarah Mitchell, Lead Audiologist">SM</div>
+          <div class="hero-doc-name">Dr. Sarah Mitchell</div>
+          <div class="hero-doc-title">Au.D · Board-Certified Audiologist</div>
+          <div class="hero-services" role="list">
+            <div class="hero-service-item" role="listitem">
+              <div class="hero-service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/></svg>
+              </div>
+              <div class="hero-service-text">Free Hearing Assessment</div>
+            </div>
+            <div class="hero-service-item" role="listitem">
+              <div class="hero-service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+              </div>
+              <div class="hero-service-text">Custom Hearing Aid Fitting</div>
+            </div>
+            <div class="hero-service-item" role="listitem">
+              <div class="hero-service-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <div class="hero-service-text">Tinnitus & Rehabilitation</div>
+            </div>
+          </div>
+          <div class="hero-availability">
+            <div class="avail-dot" aria-hidden="true"></div>
+            <div class="avail-text"><strong>Next available:</strong> This Thursday, 10:30 AM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRUST STRIP
+     ============================================================ -->
+<section id="trust-strip" aria-label="Trusted hearing aid brands and certifications">
+  <div class="trust-scroll" aria-hidden="true">
+    <!-- Two copies for seamless loop -->
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00bfa5" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Phonak Authorised Partner</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>Widex Premium Dealer</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00bfa5" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span>Oticon Certified</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="2" aria-hidden="true"><path d="M9 12h6m-6 4h6M9 8h6M5 20h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg><span>AAA Member Clinic</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00bfa5" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>HIPAA Compliant</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/></svg><span>8,500+ Patients Served</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00bfa5" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Signia Authorised Dealer</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg><span>FDA Registered Facility</span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00bfa5" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Phonak Authorised Partner</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>Widex Premium Dealer</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00bfa5" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span>Oticon Certified</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="2" aria-hidden="true"><path d="M9 12h6m-6 4h6M9 8h6M5 20h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg><span>AAA Member Clinic</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00bfa5" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>HIPAA Compliant</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/></svg><span>8,500+ Patients Served</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#00bfa5" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Signia Authorised Dealer</span></div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a847" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg><span>FDA Registered Facility</span></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services" class="section" aria-labelledby="services-heading">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-label" aria-hidden="true">Our Services</span>
+      <h2 id="services-heading" class="display-md">Comprehensive Hearing Care</h2>
+      <p class="body-md">From your first assessment to long-term care, we provide every service your hearing needs in one trusted clinic.</p>
+    </header>
+    <div class="services-grid" role="list">
+
+      <article class="service-card aos" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6M9 8h6M5 20h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>
+        </div>
+        <h3>Hearing Assessments</h3>
+        <p>Comprehensive audiological evaluations using the latest diagnostic equipment. Results available same day.</p>
+        <a href="#contact" class="service-link" aria-label="Book a hearing assessment">Book Now <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="service-card aos aos-delay-1" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm1-13h-2v6l5.25 3.15.75-1.23-4-2.42z"/></svg>
+        </div>
+        <h3>Hearing Aid Fitting</h3>
+        <p>Custom-fitted premium hearing aids from leading brands. We programme, adjust, and follow up until it's perfect.</p>
+        <a href="#contact" class="service-link" aria-label="Get hearing aid fitting information">Learn More <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="service-card aos aos-delay-2" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3>Tinnitus Treatment</h3>
+        <p>Evidence-based tinnitus retraining therapy and sound therapy to reduce the impact of ringing in your ears.</p>
+        <a href="#contact" class="service-link" aria-label="Learn about tinnitus treatment">Learn More <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="service-card aos" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Children's Audiology</h3>
+        <p>Gentle, child-friendly hearing tests for all ages. Early detection matters — our paediatric specialists are here to help.</p>
+        <a href="#contact" class="service-link" aria-label="Book children's audiology">Book Now <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="service-card aos aos-delay-1" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+        </div>
+        <h3>Hearing Aid Repairs</h3>
+        <p>In-clinic repairs and cleaning for all major hearing aid brands. Most repairs completed within 24 hours.</p>
+        <a href="#contact" class="service-link" aria-label="Arrange hearing aid repair">Get Repair <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+      <article class="service-card aos aos-delay-2" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Ongoing Follow-up Care</h3>
+        <p>Regular fine-tuning appointments, lifestyle support, and aftercare — because hearing health is a lifelong journey.</p>
+        <a href="#contact" class="service-link" aria-label="Learn about follow-up care">Find Out More <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY US
+     ============================================================ -->
+<section id="why-us" class="section" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="why-inner">
+
+      <div class="why-content">
+        <span class="section-label" aria-hidden="true">Why Choose Us</span>
+        <h2 id="why-heading" class="display-md">Hearing Care You Can<br>Truly Trust</h2>
+        <p class="body-md">Our team of board-certified audiologists brings decades of clinical expertise together with genuine compassion. Your hearing matters — and we prove it at every appointment.</p>
+
+        <div class="features-list" role="list">
+          <div class="feature-item aos" role="listitem">
+            <div class="feature-num" aria-hidden="true">01</div>
+            <div class="feature-text">
+              <h4>Board-Certified Specialists</h4>
+              <p>Every audiologist holds Au.D. credentials and maintains continuous professional development.</p>
+            </div>
+          </div>
+          <div class="feature-item aos aos-delay-1" role="listitem">
+            <div class="feature-num" aria-hidden="true">02</div>
+            <div class="feature-text">
+              <h4>State-of-the-Art Technology</h4>
+              <p>Cutting-edge diagnostic equipment and the latest hearing aid platforms for optimal outcomes.</p>
+            </div>
+          </div>
+          <div class="feature-item aos aos-delay-2" role="listitem">
+            <div class="feature-num" aria-hidden="true">03</div>
+            <div class="feature-text">
+              <h4>Personalised Treatment Plans</h4>
+              <p>No one-size-fits-all solutions. Every patient receives a custom care plan built around their lifestyle.</p>
+            </div>
+          </div>
+          <div class="feature-item aos aos-delay-3" role="listitem">
+            <div class="feature-num" aria-hidden="true">04</div>
+            <div class="feature-text">
+              <h4>Flexible Financing Available</h4>
+              <p>0% interest payment plans and insurance coordination so cost is never a barrier to better hearing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="brands-section">
+          <p class="brands-label">Hearing Aid Brands We Carry</p>
+          <div class="brands-row" role="list">
+            <div class="brand-chip" role="listitem">Phonak</div>
+            <div class="brand-chip" role="listitem">Widex</div>
+            <div class="brand-chip" role="listitem">Oticon</div>
+            <div class="brand-chip" role="listitem">Signia</div>
+            <div class="brand-chip" role="listitem">ReSound</div>
+            <div class="brand-chip" role="listitem">Starkey</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="why-visual">
+        <div class="why-big-stat aos" aria-label="97 percent patient satisfaction rate">
+          <div class="why-big-stat-num" data-count="97">0</div>
+          <div class="why-big-stat-label">% Patient Satisfaction Rate</div>
+        </div>
+        <div class="why-mini-stats">
+          <div class="why-mini-stat aos" aria-label="8500 patients helped">
+            <div class="why-mini-stat-num" data-count="8500">0</div>
+            <div class="why-mini-stat-label">Patients Helped</div>
+          </div>
+          <div class="why-mini-stat aos aos-delay-1" aria-label="18 years of experience">
+            <div class="why-mini-stat-num" data-count="18">0</div>
+            <div class="why-mini-stat-label">Years Experience</div>
+          </div>
+          <div class="why-mini-stat aos aos-delay-2" aria-label="12 certified audiologists">
+            <div class="why-mini-stat-num" data-count="12">0</div>
+            <div class="why-mini-stat-label">Certified Audiologists</div>
+          </div>
+          <div class="why-mini-stat aos aos-delay-3" aria-label="4 clinic locations">
+            <div class="why-mini-stat-num" data-count="4">0</div>
+            <div class="why-mini-stat-label">Clinic Locations</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESS
+     ============================================================ -->
+<section id="process" class="section" aria-labelledby="process-heading">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-label" aria-hidden="true">How It Works</span>
+      <h2 id="process-heading" class="display-md">From Assessment to<br>Better Hearing in 4 Steps</h2>
+      <p class="body-md">We've designed a seamless care journey that puts you at the centre at every step.</p>
+    </header>
+    <div class="process-steps" role="list">
+      <div class="process-step aos" role="listitem">
+        <div class="process-num" aria-hidden="true">1</div>
+        <h3>Book Your Free Assessment</h3>
+        <p>Call us or book online. No obligation, no charge — just a friendly conversation about your hearing.</p>
+      </div>
+      <div class="process-step aos aos-delay-1" role="listitem">
+        <div class="process-num" aria-hidden="true">2</div>
+        <h3>Comprehensive Hearing Test</h3>
+        <p>Our audiologist conducts a full diagnostic evaluation and explains your results in plain language.</p>
+      </div>
+      <div class="process-step aos aos-delay-2" role="listitem">
+        <div class="process-num" aria-hidden="true">3</div>
+        <h3>Personalised Treatment Plan</h3>
+        <p>We recommend the right solution for your unique hearing profile, lifestyle, and budget.</p>
+      </div>
+      <div class="process-step aos aos-delay-3" role="listitem">
+        <div class="process-num" aria-hidden="true">4</div>
+        <h3>Ongoing Support & Follow-up</h3>
+        <p>Regular check-ins, fine-tuning sessions, and lifetime support from our clinical team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials" class="section" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-label" aria-hidden="true">Patient Stories</span>
+      <h2 id="testimonials-heading" class="display-md">Real Results,<br>Real People</h2>
+      <p class="body-md">Hear from patients whose lives have been transformed by better hearing.</p>
+    </header>
+
+    <div class="reviews-grid" role="list">
+
+      <article class="review-card aos" role="listitem">
+        <div class="review-stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"I put off getting help for years. After one visit to SoundLife, I had my Phonak hearing aids fitted and within a week I was hearing my grandchildren clearly for the first time in a decade. Life-changing."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)" aria-hidden="true">RH</div>
+          <div>
+            <div class="review-name">Robert H.</div>
+            <div class="review-date">March 2025 · Google</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card aos aos-delay-1" role="listitem">
+        <div class="review-stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"Dr. Mitchell was incredibly thorough and patient. She explained every aspect of my hearing test and helped me choose the right hearing aid without any pressure. Absolutely outstanding service."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#ec4899,#9333ea)" aria-hidden="true">MK</div>
+          <div>
+            <div class="review-name">Margaret K.</div>
+            <div class="review-date">January 2025 · Google</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card aos aos-delay-2" role="listitem">
+        <div class="review-stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"My son has worn hearing aids since age 5. SoundLife's paediatric team is incredible — they made every appointment fun and kept us fully informed throughout. We won't go anywhere else."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)" aria-hidden="true">LP</div>
+          <div>
+            <div class="review-name">Lisa P.</div>
+            <div class="review-date">February 2025 · Google</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="google-badge aos" aria-label="Google rating: 4.9 out of 5 from 340 reviews">
+      <div class="google-g" aria-hidden="true">G</div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="google-rating-num" aria-hidden="true">4.9</div>
+          <div style="display:flex;gap:2px" aria-hidden="true">
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fbbc04"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fbbc04"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fbbc04"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fbbc04"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fbbc04"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+        </div>
+        <span>340+ Google Reviews</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section id="faq" class="section" aria-labelledby="faq-heading">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-label" aria-hidden="true">FAQ</span>
+      <h2 id="faq-heading" class="display-md">Frequently Asked Questions</h2>
+      <p class="body-md">Everything you need to know about your hearing health journey with us.</p>
+    </header>
+    <div class="faq-list" id="faq-list" role="list">
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a-1">
+          Is the hearing assessment really free?
+          <span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a-1" role="region" hidden>Yes, completely. Our initial hearing assessment carries no charge and no obligation. We believe everyone deserves to understand their hearing health, and the assessment is our way of starting that conversation with you.</div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a-2">
+          How long does a hearing test take?
+          <span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a-2" role="region" hidden>A comprehensive hearing assessment typically takes 45–60 minutes. This includes a full case history, pure-tone audiometry, speech testing, and a thorough discussion of your results and options.</div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a-3">
+          Does insurance cover hearing aids?
+          <span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a-3" role="region" hidden>Many insurance plans do include hearing aid benefits. Our billing team will check your coverage before your appointment so you know exactly what to expect. We also offer 0% interest payment plans for any remaining costs.</div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a-4">
+          What brands of hearing aids do you carry?
+          <span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a-4" role="region" hidden>We're authorised partners with Phonak, Widex, Oticon, Signia, ReSound, and Starkey — the world's leading hearing aid manufacturers. This ensures we can always match you with the best device for your specific hearing profile and lifestyle.</div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a-5">
+          Can you treat tinnitus (ringing in the ears)?
+          <span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a-5" role="region" hidden>Yes. We offer Tinnitus Retraining Therapy (TRT), sound therapy, and counselling-based approaches. While tinnitus cannot always be eliminated, our treatments are clinically proven to significantly reduce its impact on daily life for most patients.</div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a-6">
+          Do you see children for hearing assessments?
+          <span class="faq-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a-6" role="region" hidden>Absolutely. Our paediatric audiologists are specially trained to work with children from infancy onwards. Early identification of hearing loss is critical for speech and language development, and we take that responsibility seriously.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT / BOOKING
+     ============================================================ -->
+<section id="contact" class="section" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <span class="section-label" aria-hidden="true">Get In Touch</span>
+        <h2 id="contact-heading" class="display-md">Book Your Free<br>Hearing Assessment</h2>
+        <p class="body-md">Ready to take the first step? Contact us today and our friendly team will be happy to answer your questions and schedule your assessment at a time that suits you.</p>
+
+        <div class="contact-items" role="list">
+          <div class="contact-item" role="listitem">
+            <div class="contact-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-value"><a href="tel:+18005551234" style="color:inherit">1-800-555-1234</a></div>
+            </div>
+          </div>
+          <div class="contact-item" role="listitem">
+            <div class="contact-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value"><a href="mailto:hello@soundlifehearing.com" style="color:inherit">hello@soundlifehearing.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item" role="listitem">
+            <div class="contact-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Address</div>
+              <div class="contact-item-value">142 Harley Street, London, W1G 7LB</div>
+            </div>
+          </div>
+          <div class="contact-item" role="listitem">
+            <div class="contact-item-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Hours</div>
+              <div class="contact-item-value">Mon–Fri 8am–6pm · Sat 9am–2pm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking form -->
+      <div class="form-card">
+        <h3>Request an Appointment</h3>
+        <form id="booking-form" novalidate aria-label="Appointment booking form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">First Name *</label>
+              <input type="text" id="fname" name="fname" class="form-input" placeholder="Jane" autocomplete="given-name" required aria-required="true"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lname">Last Name *</label>
+              <input type="text" id="lname" name="lname" class="form-input" placeholder="Smith" autocomplete="family-name" required aria-required="true"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 (555) 000-0000" autocomplete="tel" required aria-required="true"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="jane@example.com" autocomplete="email"/>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="service">Service Required *</label>
+              <select id="service" name="service" class="form-select" required aria-required="true">
+                <option value="" disabled selected>Select a service…</option>
+                <option value="assessment">Free Hearing Assessment</option>
+                <option value="aids">Hearing Aid Fitting</option>
+                <option value="tinnitus">Tinnitus Treatment</option>
+                <option value="children">Children's Audiology</option>
+                <option value="repair">Hearing Aid Repair</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="message">Additional Information</label>
+              <textarea id="message" name="message" class="form-textarea" placeholder="Tell us a bit about your hearing concerns or any questions you have…" aria-multiline="true"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg form-submit" id="form-submit-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book My Free Assessment
+          </button>
+          <p style="font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:12px;text-align:center">
+            We respect your privacy. Your information is never shared with third parties.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOCATION / MAP
+     ============================================================ -->
+<section id="location" class="section" aria-labelledby="location-heading">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-label" aria-hidden="true">Find Us</span>
+      <h2 id="location-heading" class="display-md">Visit Our Clinic</h2>
+      <p class="body-md">Conveniently located in central London, with free parking and step-free access.</p>
+    </header>
+    <div class="location-inner">
+      <div class="map-placeholder" role="img" aria-label="Map showing clinic location at 142 Harley Street, London">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>142 Harley Street, London W1G 7LB</span>
+        <a href="https://maps.google.com/?q=142+Harley+Street+London" target="_blank" rel="noopener noreferrer">Open in Google Maps →</a>
+      </div>
+      <div class="location-info">
+        <h3 class="display-md" style="margin-bottom:24px">Opening Hours</h3>
+        <div class="location-hours" role="list">
+          <div class="hour-row" role="listitem"><span class="hour-day">Monday</span><span class="hour-time open">8:00 AM – 6:00 PM</span></div>
+          <div class="hour-row" role="listitem"><span class="hour-day">Tuesday</span><span class="hour-time open">8:00 AM – 6:00 PM</span></div>
+          <div class="hour-row" role="listitem"><span class="hour-day">Wednesday</span><span class="hour-time open">8:00 AM – 6:00 PM</span></div>
+          <div class="hour-row" role="listitem"><span class="hour-day">Thursday</span><span class="hour-time open">8:00 AM – 7:00 PM</span></div>
+          <div class="hour-row" role="listitem"><span class="hour-day">Friday</span><span class="hour-time open">8:00 AM – 6:00 PM</span></div>
+          <div class="hour-row" role="listitem"><span class="hour-day">Saturday</span><span class="hour-time open">9:00 AM – 2:00 PM</span></div>
+          <div class="hour-row" role="listitem"><span class="hour-day">Sunday</span><span class="hour-time closed">Closed</span></div>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="margin-top:24px;align-self:start">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book an Appointment
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA BANNER
+     ============================================================ -->
+<section id="cta-banner" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-inner">
+      <h2 id="cta-heading" class="display-lg">Your Hearing Deserves<br>the Very Best Care</h2>
+      <p class="body-lg">Take the first step today. Book your free hearing assessment and discover what you've been missing.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn btn-primary btn-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Free Assessment
+        </a>
+        <a href="tel:+18005551234" class="btn btn-secondary btn-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          1-800-555-1234
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" aria-label="SoundLife Hearing Clinic - Home">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3C7.03 3 3 7.03 3 12s4.03 9 9 9a2 2 0 0 0 2-2v-1.5c0-.83-.5-1.57-1.24-1.9C10.63 14.71 9.5 13.45 9.5 12c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v2.5a2 2 0 0 0 2 2c1.1 0 2-.9 2-2V12c0-4.97-4.03-9-9-9z"/></svg>
+          </div>
+          <div class="logo-text">
+            <div class="logo-name">SoundLife</div>
+            <div class="logo-tagline">Hearing Clinic</div>
+          </div>
+        </a>
+        <p>Transforming lives through better hearing since 2008. Board-certified audiologists, premium technology, and genuine care.</p>
+        <div class="footer-socials" role="list">
+          <a href="#" class="social-btn" aria-label="Facebook" role="listitem"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-btn" aria-label="Instagram" role="listitem"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="social-btn" aria-label="YouTube" role="listitem"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Hearing Assessments</a></li>
+          <li><a href="#services">Hearing Aid Fitting</a></li>
+          <li><a href="#services">Tinnitus Treatment</a></li>
+          <li><a href="#services">Children's Audiology</a></li>
+          <li><a href="#services">Hearing Aid Repairs</a></li>
+          <li><a href="#services">Follow-up Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why-us">About Us</a></li>
+          <li><a href="#testimonials">Patient Reviews</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#location">Our Clinic</a></li>
+          <li><a href="#contact">Careers</a></li>
+          <li><a href="#contact">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+18005551234">1-800-555-1234</a></li>
+          <li><a href="mailto:hello@soundlifehearing.com">hello@soundlifehearing.com</a></li>
+          <li><a href="#location">142 Harley Street</a></li>
+          <li><a href="#location">London, W1G 7LB</a></li>
+          <li><a href="https://wa.me/18005551234" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SoundLife Hearing Clinic. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     FLOATING WIDGETS
+     ============================================================ -->
+<!-- Back to Top -->
+<button id="back-top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- Sticky Call (mobile only) -->
+<a href="tel:+18005551234" class="sticky-call" aria-label="Call SoundLife Hearing Clinic">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/18005551234" class="sticky-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<!-- Mobile Bottom CTA Bar -->
+<div class="mobile-cta-bar" role="complementary" aria-label="Quick contact options">
+  <a href="tel:+18005551234" class="btn btn-secondary">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call
+  </a>
+  <a href="#contact" class="btn btn-primary">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Book Free Assessment
+  </a>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ---- Scroll Progress ---- */
+const prog = document.getElementById('scroll-progress');
+function updateProgress() {
+  const el = document.documentElement;
+  const scrolled = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
+  prog.style.width = Math.min(scrolled, 100) + '%';
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+
+/* ---- Header ---- */
+const header = document.getElementById('header');
+function updateHeader() {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+
+/* ---- Mobile Menu ---- */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+let menuOpen = false;
+
+function openMenu() {
+  menuOpen = true;
+  hamburger.classList.add('active');
+  hamburger.setAttribute('aria-expanded', 'true');
+  mobileMenu.classList.add('open');
+  mobileMenu.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('menu-open');
+}
+function closeMenu() {
+  menuOpen = false;
+  hamburger.classList.remove('active');
+  hamburger.setAttribute('aria-expanded', 'false');
+  mobileMenu.classList.remove('open');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('menu-open');
+}
+
+hamburger.addEventListener('click', () => menuOpen ? closeMenu() : openMenu());
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) closeMenu(); });
+
+/* ---- Back to Top ---- */
+const backTop = document.getElementById('back-top');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', window.scrollY > 400);
+}, { passive: true });
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ---- FAQ Accordion ---- */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      const a = i.querySelector('.faq-a');
+      a.hidden = true;
+    });
+    // Open clicked if was closed
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      item.querySelector('.faq-a').hidden = false;
+    }
+  });
+});
+
+/* ---- Intersection Observer (AOS) ---- */
+const aosEls = document.querySelectorAll('.aos');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  aosEls.forEach(el => io.observe(el));
+} else {
+  aosEls.forEach(el => el.classList.add('visible'));
+}
+
+/* ---- Counter Animation ---- */
+function animateCounter(el, target, suffix) {
+  const duration = 2000;
+  const start = performance.now();
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(eased * target);
+    const formatted = target >= 1000 ? current.toLocaleString() : current;
+    el.firstChild.textContent = formatted;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const counterEls = document.querySelectorAll('[data-count]');
+if ('IntersectionObserver' in window) {
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count);
+        // Determine suffix from existing span
+        const span = el.querySelector('span');
+        const suffix = span ? span.textContent : '';
+        // Replace text node
+        el.childNodes[0].textContent = '0';
+        animateCounter(el, target, suffix);
+        cio.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  counterEls.forEach(el => cio.observe(el));
+}
+
+/* ---- Form Submission ---- */
+document.getElementById('booking-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('form-submit-btn');
+  const fname = document.getElementById('fname').value.trim();
+  btn.disabled = true;
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;animation:spin 1s linear infinite"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Sending…';
+  setTimeout(() => {
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Appointment Request Sent!';
+    btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+  }, 1500);
+});
+
+/* Spin animation for loading */
+const style = document.createElement('style');
+style.textContent = '@keyframes spin { from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }';
+document.head.appendChild(style);
+
+/* ---- Smooth scroll for anchor links ---- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+/* ---- Day / Night Mode Toggle ---- */
+const html = document.documentElement;
+const toggleBtn = document.getElementById('theme-toggle');
+const burst = document.getElementById('toggle-burst');
+
+// Load saved preference
+const saved = localStorage.getItem('sl-theme');
+if (saved === 'day') html.classList.add('day');
+
+function triggerBurst() {
+  burst.classList.remove('animate');
+  void burst.offsetWidth; // reflow
+  burst.classList.add('animate');
+}
+
+function spawnParticles() {
+  const isDay = html.classList.contains('day');
+  const colors = isDay
+    ? ['#ffe066','#ffb300','#fff','#fde68a','#00c9a7']
+    : ['#00bfa5','#1de9b6','#d4a847','#a0c4ff','#ffffff'];
+  const rect = toggleBtn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    const size = Math.random() * 7 + 4;
+    const angle = (Math.PI * 2 / 14) * i + Math.random() * 0.4;
+    const dist  = 36 + Math.random() * 32;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const dur   = 500 + Math.random() * 300;
+
+    Object.assign(p.style, {
+      position: 'fixed',
+      width: size + 'px', height: size + 'px',
+      borderRadius: Math.random() > 0.5 ? '50%' : '3px',
+      background: color,
+      left: cx + 'px', top: cy + 'px',
+      transform: 'translate(-50%,-50%)',
+      pointerEvents: 'none',
+      zIndex: '99999',
+      transition: `transform ${dur}ms cubic-bezier(0.22,1,0.36,1), opacity ${dur}ms ease`,
+      opacity: '1',
+    });
+    document.body.appendChild(p);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        p.style.transform = `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px)) scale(0)`;
+        p.style.opacity = '0';
+      });
+    });
+    setTimeout(() => p.remove(), dur + 50);
+  }
+}
+
+toggleBtn.addEventListener('click', () => {
+  triggerBurst();
+  spawnParticles();
+  html.classList.toggle('day');
+  const isDayNow = html.classList.contains('day');
+  localStorage.setItem('sl-theme', isDayNow ? 'day' : 'night');
+  toggleBtn.setAttribute('aria-label', isDayNow ? 'Switch to night mode' : 'Switch to day mode');
+});
+</script>
+</body>
+</html>
